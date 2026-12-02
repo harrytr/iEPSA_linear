@@ -15,12 +15,12 @@ Place the four functions in one project folder, using these exact filenames. Rem
 | `iepsa_2027.m` | Safeguarded implementation. |
 | `presolve_2026.m` | Presolver, called automatically by both solvers. |
 
-The GitHub repository includes ZIP archives for the benchmark data and LUSOL. Extract both before running the comparison. The required setup is:
+The GitHub repository includes ZIP archives for the benchmark data and LUSOL, together with `iepsa_parameters.json`. Extract both ZIP archives and keep the supplied JSON beside the four functions. The required setup is:
 
 - **MATLAB with Optimization Toolbox**, providing `linprog` and `optimoptions`. The installed release must support the configured `linprog` options and the runner's `exportgraphics` PDF append option. The supplied files do not specify a tested MATLAB release.
 - **The supplied LUSOL interface**, providing `lusol_obj`, including its `solveA`, `solveAt` and `repcol` methods and any required compiled components. Extract the LUSOL ZIP and add its MATLAB interface and required supporting folders to the MATLAB path. Any compiled components must be compatible with the installed MATLAB platform.
 - **The supplied benchmark data**, extracted so that the MAT-files are directly inside `peerj_bench/` in the project folder. If the ZIP already contains a `peerj_bench` folder, place that folder beside `run_peerj_iepsa.m`. The study used 93 instances after removing one duplicate. The runner does not remove duplicate problems or search subfolders.
-- **`iepsa_parameters.json`**, beside the four functions. The complete reference configuration is given below.
+- **The supplied `iepsa_parameters.json`**, kept beside the four functions with its experiment settings unchanged.
 
 The solvers already contain their own row-reduction, slack, scaling and recovery helpers; no separate `lprref.m` is required.
 
@@ -36,52 +36,7 @@ Each benchmark MAT-file must contain the following fields. Variables are treated
 
 ## 2. Shared experiment settings
 
-Save the following as `iepsa_parameters.json`. These values match the archived `iepsa_parameters(3).json` associated with the benchmark results.
-
-```json
-{
-  "reinv": 40,
-  "MinMaxLP": -1,
-  "presolve_flag": 1,
-  "scale1": 0,
-  "scale2": 0,
-  "scaling_global_max": 1,
-  "tol_gen": 1e-8,
-  "tole1": 1e-8,
-  "tole5": 1e-12,
-  "tole72": 1e-8,
-  "tole82": 1e-8,
-  "tole71": 1e-5,
-  "tole81": 1e-5,
-  "lprref_tol": 1e-3,
-  "step_int": 0.5,
-  "max_iter": 10000000000000,
-  "interval_up": 1000000,
-  "tolerances": [1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8, 1e-9, 1e-10, 1e-11, 1e-12, 1e-13],
-  "tolerances2": [1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8, 1e-9, 1e-10, 1e-11, 1e-12, 1e-13],
-  "linprog": {
-    "Algorithm": "interior-point",
-    "Display": "none",
-    "Presolve": "off",
-    "MaxIterations": 100000,
-    "MaxTime": 1000
-  },
-  "recovery": {
-    "thresholds": [1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8, 1e-9, 1e-10, 1e-11, 1e-12, 1e-13],
-    "strong_frac": 0,
-    "refactor_on_fail": true,
-    "refinement_steps": 3,
-    "primal_tolerance": 1e-8,
-    "solve_tolerance": 1e-8
-  },
-  "guide_repair_attempts": 5,
-  "guide_feasibility_tol": 1e-6,
-  "basis_residual_tol": 1e-6,
-  "objective_tol": 1e-8,
-  "entry_parameter_tol": 1e-8,
-  "objective_safeguard": true
-}
-```
+Use the repository's [iepsa_parameters.json](iepsa_parameters.json) unchanged to reproduce the experiment. Keep it in the same folder as `run_peerj_iepsa.m`, `iepsa_19_d_bkp_lusol.m`, `iepsa_2027.m` and `presolve_2026.m`.
 
 The runner reads this file beside itself; each solver reads the copy beside its own function file. If the functions are stored separately, all copies must contain identical text. Both solvers obtain `MinMaxLP` and `step_int` from this file, overriding the corresponding function arguments. The runner converts maximization instances internally, so the shared `MinMaxLP` remains `-1`.
 
